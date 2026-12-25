@@ -20,3 +20,18 @@ Read [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) whenever working on architecture, 
 ## Skills
 
 Workspace skills live in `.agents/skills/` (57 skills from `karpathy-guidelines`, `mattpocock/skills`, `obra/superpowers`, `ponytail`, and `ui-ux-pro-max-skill`). Apply relevant skills when performing tasks, while always obeying the Code-Logic Guardrail above.
+
+## Domain & Authentication Rule (User Roles)
+
+- **Only the district psychologist logs in (`นักจิตวิทยาประจำเขต`):** Authentication (`login.php` / `users` table) is strictly for the district school psychologist / system admin side. **Students NEVER have login accounts (`ไม่มีนักเรียน Login`)**.
+- **Public / No-login access:** Students (`นักเรียน`) and the general public (`บุคคลทั่วไป`) only access the public PHQ-9 assessment form (`public/index.php`) and the statistical overview dashboard (`public/graphs/dashboard.php`) without logging in.
+- Keep this rule consistent across all explanations, study guides, documentation, and slides/report reviews.
+
+## Explanation & Study-Guide Style
+
+When explaining project files, reviewing code, or preparing exam/presentation notes:
+
+- **Start with an easy plain-Thai overview:** summarize what the file/feature does as a whole in plain spoken Thai before showing code.
+- **Group connected files into end-to-end flows:** organize notes by connected workflows (*เริ่มที่ไหน → ไฟล์นี้ทำงานอย่างไร → ส่งต่อไปไฟล์ไหน → จบยังไง*) so the user can present smoothly during the defense.
+- **Cite exact file names and line numbers:** for every important SQL query and core PHP/JS logic snippet, explicitly state which file and line range it comes from (`path/file.php` บรรทัด X–Y) and explain how each part works simply.
+- **Teach stack fundamentals with real project examples:** clearly explain PHP syntax, OOP/Singleton, PDO (Prepared Statements, Fetch modes, Transactions), SQL commands, and Bootstrap 5 classes using simple examples drawn directly from this repository.
